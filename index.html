@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumo Candles — Quiet Luxury, Handmade Light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF7F2;
+            --ivory: #F2EDE4;
+            --sand: #E0D5C5;
+            --warm-tan: #C9B89A;
+            --brown-mid: #8B6E52;
+            --brown-deep: #4A2F1A;
+            --espresso: #1E0F08;
+            --text-body: #5C4033;
+            --text-muted: #9E8878;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Jost', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--cream);
+            color: var(--espresso);
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.6rem 4rem;
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 184, 154, 0.25);
+            transition: padding 0.4s ease;
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--espresso);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--brown-mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--espresso);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        .nav-icon {
+            cursor: pointer;
+            color: var(--brown-mid);
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: var(--espresso);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--ivory);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 80% at 60% 50%, rgba(201, 184, 154, 0.28) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 20% 70%, rgba(139, 110, 82, 0.10) 0%, transparent 60%);
+        }
+
+        .hero-texture {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .hero-image-area {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 52%;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    #D4C4B0 0%,
+                    #C2A882 30%,
+                    #A8845C 55%,
+                    #8B6E52 80%,
+                    #6B4E3D 100%);
+            position: relative;
+        }
+
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 40% 35%, rgba(255, 220, 160, 0.45) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 180, 80, 0.20) 0%, transparent 40%);
+        }
+
+        .candle-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.9;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 48%;
+            padding: 0 4rem 0 8rem;
+            animation: heroIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes heroIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--brown-mid);
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 2.5rem;
+            height: 1px;
+            background: var(--warm-tan);
+        }
+
+        .hero-headline {
+            font-family: var(--serif);
+            font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: var(--espresso);
+            margin-bottom: 2rem;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--brown-mid);
+        }
+
+        .hero-sub {
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1.85;
+            color: var(--text-body);
+            max-width: 34ch;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--espresso);
+            color: var(--cream);
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1.1rem 2.4rem;
+            border: 1px solid var(--espresso);
+            cursor: pointer;
+            transition: background 0.35s, color 0.35s, gap 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '→';
+            font-size: 0.85rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--espresso);
+            gap: 1.4rem;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: transparent;
+            color: var(--brown-mid);
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1.1rem 0;
+            border: none;
+            cursor: pointer;
+            border-bottom: 1px solid var(--warm-tan);
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .btn-ghost:hover {
+            color: var(--espresso);
+            border-color: var(--espresso);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: fadeInUp 1.8s 0.8s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 3rem;
+            background: linear-gradient(to bottom, var(--warm-tan), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scaleY(0.6);
+                opacity: 1;
+            }
+        }
+
+        /* ─── MARQUEE STRIP ─── */
+        .marquee-strip {
+            background: var(--espresso);
+            padding: 1.1rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 28s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 0.92rem;
+            font-weight: 300;
+            color: var(--warm-tan);
+            letter-spacing: 0.08em;
+            padding: 0 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .marquee-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--warm-tan);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ─── SECTION COMMON ─── */
+        section {
+            position: relative;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5rem;
+        }
+
+        .section-label {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 1.8rem;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+            font-weight: 300;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+            color: var(--espresso);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--brown-mid);
+        }
+
+        /* ─── PRODUCTS ─── */
+        .products {
+            padding: 8rem 0 9rem;
+            background: var(--cream);
+        }
+
+        .products-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            cursor: pointer;
+            group: true;
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            background: var(--ivory);
+        }
+
+        .product-image-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card:hover .product-image-inner {
+            transform: scale(1.04);
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(30, 15, 8, 0.55) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-quick-add {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--cream);
+            border: 1px solid rgba(250, 247, 242, 0.5);
+            padding: 0.6rem 1.2rem;
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .product-quick-add:hover {
+            background: rgba(250, 247, 242, 0.15);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: var(--espresso);
+            color: var(--cream);
+            padding: 0.3rem 0.7rem;
+        }
+
+        .product-info {
+            padding: 0 0.2rem;
+        }
+
+        .product-scent {
+            font-family: var(--sans);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .product-name {
+            font-family: var(--serif);
+            font-size: 1.35rem;
+            font-weight: 400;
+            color: var(--espresso);
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .product-desc {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--brown-mid);
+            letter-spacing: 0.02em;
+        }
+
+        /* Candle illustrations */
+        .candle-1-bg {
+            background: linear-gradient(160deg, #EDE0CC 0%, #D4C0A4 50%, #BEA080 100%);
+        }
+
+        .candle-2-bg {
+            background: linear-gradient(160deg, #E8D8C8 0%, #CBAB8A 50%, #A87850 100%);
+        }
+
+        .candle-3-bg {
+            background: linear-gradient(160deg, #EAE2D6 0%, #D8C8B0 50%, #C0A880 100%);
+        }
+
+        .candle-4-bg {
+            background: linear-gradient(160deg, #E4D8C8 0%, #C8AE90 50%, #A87E58 100%);
+        }
+
+        /* ─── BRAND STORY ─── */
+        .story {
+            padding: 8rem 0;
+            background: var(--espresso);
+            overflow: hidden;
+        }
+
+        .story-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 620px;
+        }
+
+        .story-image-col {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image-fill {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg,
+                    #5C3D22 0%,
+                    #7A5234 30%,
+                    #9E6E46 60%,
+                    #C49062 80%,
+                    #D4A878 100%);
+            position: relative;
+            min-height: 580px;
+        }
+
+        .story-image-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 40% 40%, rgba(255, 200, 100, 0.35) 0%, transparent 55%);
+        }
+
+        .story-content-col {
+            padding: 6rem 5rem 6rem 7rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-label {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--warm-tan);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .story-label::before {
+            content: '';
+            display: block;
+            width: 1.8rem;
+            height: 1px;
+            background: var(--warm-tan);
+        }
+
+        .story-title {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 3vw, 3.5rem);
+            font-weight: 300;
+            line-height: 1.15;
+            color: var(--cream);
+            margin-bottom: 2.2rem;
+        }
+
+        .story-title em {
+            font-style: italic;
+            color: var(--warm-tan);
+        }
+
+        .story-body {
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.68);
+            line-height: 2;
+            margin-bottom: 3rem;
+            max-width: 42ch;
+        }
+
+        .story-body p+p {
+            margin-top: 1.2rem;
+        }
+
+        .btn-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: transparent;
+            color: var(--cream);
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1.1rem 2.2rem;
+            border: 1px solid rgba(250, 247, 242, 0.35);
+            cursor: pointer;
+            transition: background 0.35s, border-color 0.35s;
+        }
+
+        .btn-light:hover {
+            background: rgba(250, 247, 242, 0.08);
+            border-color: rgba(250, 247, 242, 0.65);
+        }
+
+        .story-stat-row {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(201, 184, 154, 0.18);
+        }
+
+        .story-stat-num {
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .story-stat-label {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--warm-tan);
+        }
+
+        /* ─── VALUE PROPS ─── */
+        .values {
+            padding: 8rem 0;
+            background: var(--ivory);
+            border-top: 1px solid var(--sand);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 5.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .value-item+.value-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2rem;
+            bottom: 2rem;
+            width: 1px;
+            background: var(--sand);
+        }
+
+        .value-icon {
+            margin: 0 auto 2.2rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .value-name {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--espresso);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .value-desc {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 1.9;
+            max-width: 28ch;
+            margin: 0 auto;
+        }
+
+        /* ─── TESTIMONIAL ─── */
+        .testimonial {
+            padding: 7rem 0;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .testimonial-quote {
+            font-family: var(--serif);
+            font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--espresso);
+            line-height: 1.5;
+            max-width: 65ch;
+            margin: 0 auto 2rem;
+        }
+
+        .testimonial-author {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-bottom: 2rem;
+            color: var(--warm-tan);
+            font-size: 0.9rem;
+        }
+
+        /* ─── NEWSLETTER ─── */
+        .newsletter {
+            padding: 7rem 0;
+            background: var(--sand);
+        }
+
+        .newsletter-inner {
+            max-width: 560px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-eyebrow {
+            font-family: var(--sans);
+            font-size: 0.65rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--brown-mid);
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 300;
+            color: var(--espresso);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .newsletter-sub {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 300;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 2.8rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 420px;
+            margin: 0 auto;
+            border: 1px solid var(--brown-mid);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 300;
+            color: var(--espresso);
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 1rem 1.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .newsletter-form button {
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: var(--espresso);
+            color: var(--cream);
+            border: none;
+            padding: 1rem 1.6rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--brown-deep);
+        }
+
+        .newsletter-note {
+            margin-top: 1rem;
+            font-family: var(--sans);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--espresso);
+            padding: 5rem 0 3rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(201, 184, 154, 0.15);
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand-name {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--cream);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-tagline {
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.45);
+            line-height: 1.9;
+            max-width: 28ch;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-link {
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(201, 184, 154, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--warm-tan);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-family: var(--serif);
+            font-style: italic;
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--warm-tan);
+            color: var(--cream);
+        }
+
+        .footer-col-title {
+            font-family: var(--sans);
+            font-size: 0.62rem;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--warm-tan);
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-links a {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.5);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--cream);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-copy {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.3);
+            letter-spacing: 0.06em;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            font-family: var(--sans);
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: rgba(250, 247, 242, 0.3);
+            text-decoration: none;
+            letter-spacing: 0.06em;
+            transition: color 0.3s;
+        }
+
+        .footer-legal a:hover {
+            color: rgba(250, 247, 242, 0.65);
+        }
+
+        /* ─── SCROLL REVEALS ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.32s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.44s;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 3rem;
+            }
+
+            nav {
+                padding: 1.4rem 3rem;
+            }
+
+            .hero-content {
+                padding: 0 3rem 0 4rem;
+                max-width: 55%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.4rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                flex-direction: column;
+                min-height: 100svh;
+                align-items: flex-start;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                padding: 9rem 1.5rem 4rem;
+            }
+
+            .hero-image-area {
+                position: relative;
+                width: 100%;
+                height: 55vw;
+                min-height: 260px;
+                order: -1;
+                top: 0;
+                left: 0;
+            }
+
+            .hero-bg {
+                display: none;
+            }
+
+            .products {
+                padding: 5rem 0 6rem;
+            }
+
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+                margin-bottom: 3rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .product-name {
+                font-size: 1.1rem;
+            }
+
+            .story-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image-col {
+                height: 55vw;
+                min-height: 240px;
+            }
+
+            .story-image-fill {
+                min-height: 240px;
+            }
+
+            .story-content-col {
+                padding: 4rem 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .value-item {
+                border-top: 1px solid var(--sand);
+            }
+
+            .value-item::before {
+                display: none !important;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                border: none;
+                gap: 0;
+            }
+
+            .newsletter-form input {
+                border: 1px solid var(--brown-mid);
+                padding: 1rem 1.4rem;
+            }
+
+            .newsletter-form button {
+                border: 1px solid var(--espresso);
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── NAV ─── -->
+    <nav>
+        <a href="#" class="nav-logo">Lumo</a>
+        <ul class="nav-links">
+            <li><a href="#">Collection</a></li>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Ingredients</a></li>
+            <li><a href="#">Rituals</a></li>
+        </ul>
+        <div class="nav-actions">
+            <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </span>
+            <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+            </span>
+            <span class="nav-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+            </span>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-texture"></div>
+
+        <div class="hero-content">
+            <p class="hero-eyebrow">Handmade in small batches</p>
+            <h1 class="hero-headline">
+                Light a moment.<br>
+                <em>Keep it yours.</em>
+            </h1>
+            <p class="hero-sub">
+                Each Lumo candle is poured slowly, with intention — for the quiet hours that belong only to you.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#" class="btn-primary">Shop Collection</a>
+                <a href="#" class="btn-ghost">Our story</a>
+            </div>
+        </div>
+
+        <div class="hero-image-area">
+            <div class="hero-image-placeholder">
+                <!-- Decorative candle illustration -->
+                <svg class="candle-svg" width="220" height="320" viewBox="0 0 220 320" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <!-- Flame glow -->
+                    <ellipse cx="110" cy="82" rx="28" ry="36" fill="rgba(255,200,80,0.18)" />
+                    <ellipse cx="110" cy="90" rx="16" ry="22" fill="rgba(255,180,60,0.25)" />
+                    <!-- Flame -->
+                    <path
+                        d="M110 58 C116 68 120 76 118 86 C116 94 113 98 110 100 C107 98 104 94 102 86 C100 76 104 68 110 58Z"
+                        fill="rgba(255,220,120,0.9)" />
+                    <path
+                        d="M110 68 C113 74 115 80 113 88 C112 93 111 96 110 98 C109 96 108 93 107 88 C105 80 107 74 110 68Z"
+                        fill="rgba(255,255,200,0.95)" />
+                    <!-- Wick -->
+                    <line x1="110" y1="100" x2="110" y2="112" stroke="rgba(50,25,10,0.6)" stroke-width="1.5" />
+                    <!-- Candle body -->
+                    <rect x="72" y="112" width="76" height="160" rx="4" fill="rgba(250,247,242,0.88)" />
+                    <rect x="72" y="112" width="76" height="12" rx="3" fill="rgba(235,225,208,0.95)" />
+                    <!-- Label area -->
+                    <rect x="82" y="148" width="56" height="70" rx="2" fill="rgba(201,184,154,0.22)" />
+                    <text x="110" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="7"
+                        font-style="italic" fill="rgba(74,47,26,0.7)" letter-spacing="0.5">Amber</text>
+                    <text x="110" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="7"
+                        font-style="italic" fill="rgba(74,47,26,0.7)" letter-spacing="0.5">Nights</text>
+                    <line x1="90" y1="200" x2="130" y2="200" stroke="rgba(139,110,82,0.3)" stroke-width="0.5" />
+                    <text x="110" y="210" text-anchor="middle" font-family="sans-serif" font-size="5.5"
+                        fill="rgba(74,47,26,0.45)" letter-spacing="1">LUMO</text>
+                    <!-- Base plate -->
+                    <rect x="64" y="272" width="92" height="8" rx="2" fill="rgba(139,110,82,0.45)" />
+                    <!-- Wax drip detail -->
+                    <path d="M120 112 C122 118 122 124 120 128 C118 124 118 118 120 112Z"
+                        fill="rgba(240,230,215,0.8)" />
+                    <path d="M88 112 C86 120 86 126 88 130 C90 126 90 120 88 112Z" fill="rgba(240,230,215,0.7)" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ─── MARQUEE ─── -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            <span class="marquee-item">Slow Living<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Clean Ingredients<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Hand Poured<span class="marquee-dot"></span></span>
+            <span class="marquee-item">60+ Hour Burn<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Quiet Luxury<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Small Batch<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Vegan Wax<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Soy & Coconut Blend<span class="marquee-dot"></span></span>
+            <!-- duplicate for seamless loop -->
+            <span class="marquee-item">Slow Living<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Clean Ingredients<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Hand Poured<span class="marquee-dot"></span></span>
+            <span class="marquee-item">60+ Hour Burn<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Quiet Luxury<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Small Batch<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Vegan Wax<span class="marquee-dot"></span></span>
+            <span class="marquee-item">Soy & Coconut Blend<span class="marquee-dot"></span></span>
+        </div>
+    </div>
+
+    <!-- ─── PRODUCTS ─── -->
+    <section class="products">
+        <div class="container">
+            <div class="products-header reveal">
+                <div>
+                    <p class="section-label">The Collection</p>
+                    <h2 class="section-title">Scents for <em>every ritual</em></h2>
+                </div>
+                <a href="#" class="btn-ghost">View all candles</a>
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card reveal reveal-delay-1">
+                    <div class="product-image candle-1-bg">
+                        <div class="product-image-inner">
+                            <svg width="90" height="150" viewBox="0 0 90 150" fill="none">
+                                <ellipse cx="45" cy="30" rx="12" ry="16" fill="rgba(255,200,80,0.22)" />
+                                <path
+                                    d="M45 18 C49 24 51 30 50 36 C48 41 46 43 45 44 C44 43 42 41 40 36 C39 30 41 24 45 18Z"
+                                    fill="rgba(255,220,120,0.85)" />
+                                <path
+                                    d="M45 24 C47 28 48 33 47 37 C46 40 45 42 45 43 C44 42 44 40 43 37 C42 33 43 28 45 24Z"
+                                    fill="rgba(255,255,200,0.9)" />
+                                <line x1="45" y1="44" x2="45" y2="50" stroke="rgba(50,25,10,0.5)" stroke-width="1.5" />
+                                <rect x="22" y="50" width="46" height="88" rx="3" fill="rgba(250,244,232,0.82)" />
+                                <rect x="22" y="50" width="46" height="8" rx="2" fill="rgba(230,218,195,0.9)" />
+                                <rect x="29" y="72" width="32" height="44" rx="1.5" fill="rgba(201,184,154,0.2)" />
+                                <text x="45" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Amber</text>
+                                <text x="45" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Nights</text>
+                                <rect x="18" y="138" width="54" height="6" rx="1.5" fill="rgba(139,110,82,0.4)" />
+                            </svg>
+                        </div>
+                        <div class="product-overlay">
+                            <button class="product-quick-add">Add to Cart</button>
+                        </div>
+                        <span class="product-tag">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-scent">Warm · Woody · Resinous</p>
+                        <h3 class="product-name">Amber Nights</h3>
+                        <p class="product-desc">Dark amber, cedarwood & a whisper of vanilla — for evenings that slow
+                            down.</p>
+                        <p class="product-price">€38</p>
+                    </div>
+                </div>
+
+                <div class="product-card reveal reveal-delay-2">
+                    <div class="product-image candle-2-bg">
+                        <div class="product-image-inner">
+                            <svg width="90" height="150" viewBox="0 0 90 150" fill="none">
+                                <ellipse cx="45" cy="30" rx="12" ry="16" fill="rgba(255,200,80,0.22)" />
+                                <path
+                                    d="M45 18 C49 24 51 30 50 36 C48 41 46 43 45 44 C44 43 42 41 40 36 C39 30 41 24 45 18Z"
+                                    fill="rgba(255,220,120,0.85)" />
+                                <path
+                                    d="M45 24 C47 28 48 33 47 37 C46 40 45 42 45 43 C44 42 44 40 43 37 C42 33 43 28 45 24Z"
+                                    fill="rgba(255,255,200,0.9)" />
+                                <line x1="45" y1="44" x2="45" y2="50" stroke="rgba(50,25,10,0.5)" stroke-width="1.5" />
+                                <rect x="22" y="50" width="46" height="88" rx="3" fill="rgba(250,244,235,0.8)" />
+                                <rect x="22" y="50" width="46" height="8" rx="2" fill="rgba(225,210,190,0.9)" />
+                                <rect x="29" y="72" width="32" height="44" rx="1.5" fill="rgba(201,184,154,0.18)" />
+                                <text x="45" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Vanilla</text>
+                                <text x="45" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Calm</text>
+                                <rect x="18" y="138" width="54" height="6" rx="1.5" fill="rgba(139,110,82,0.35)" />
+                            </svg>
+                        </div>
+                        <div class="product-overlay">
+                            <button class="product-quick-add">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-scent">Sweet · Soft · Grounding</p>
+                        <h3 class="product-name">Vanilla Calm</h3>
+                        <p class="product-desc">Creamy Madagascar vanilla and tonka bean — comfort poured into glass.
+                        </p>
+                        <p class="product-price">€36</p>
+                    </div>
+                </div>
+
+                <div class="product-card reveal reveal-delay-3">
+                    <div class="product-image candle-3-bg">
+                        <div class="product-image-inner">
+                            <svg width="90" height="150" viewBox="0 0 90 150" fill="none">
+                                <ellipse cx="45" cy="30" rx="12" ry="16" fill="rgba(255,200,80,0.22)" />
+                                <path
+                                    d="M45 18 C49 24 51 30 50 36 C48 41 46 43 45 44 C44 43 42 41 40 36 C39 30 41 24 45 18Z"
+                                    fill="rgba(255,220,120,0.85)" />
+                                <path
+                                    d="M45 24 C47 28 48 33 47 37 C46 40 45 42 45 43 C44 42 44 40 43 37 C42 33 43 28 45 24Z"
+                                    fill="rgba(255,255,200,0.9)" />
+                                <line x1="45" y1="44" x2="45" y2="50" stroke="rgba(50,25,10,0.5)" stroke-width="1.5" />
+                                <rect x="22" y="50" width="46" height="88" rx="3" fill="rgba(248,244,238,0.82)" />
+                                <rect x="22" y="50" width="46" height="8" rx="2" fill="rgba(228,216,198,0.9)" />
+                                <rect x="29" y="72" width="32" height="44" rx="1.5" fill="rgba(201,184,154,0.18)" />
+                                <text x="45" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Cashmere</text>
+                                <text x="45" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Dusk</text>
+                                <rect x="18" y="138" width="54" height="6" rx="1.5" fill="rgba(139,110,82,0.38)" />
+                            </svg>
+                        </div>
+                        <div class="product-overlay">
+                            <button class="product-quick-add">Add to Cart</button>
+                        </div>
+                        <span class="product-tag">New</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-scent">Powdery · Warm · Delicate</p>
+                        <h3 class="product-name">Cashmere Dusk</h3>
+                        <p class="product-desc">Orris root, white musk & sandalwood — soft as the hour before sleep.</p>
+                        <p class="product-price">€40</p>
+                    </div>
+                </div>
+
+                <div class="product-card reveal reveal-delay-4">
+                    <div class="product-image candle-4-bg">
+                        <div class="product-image-inner">
+                            <svg width="90" height="150" viewBox="0 0 90 150" fill="none">
+                                <ellipse cx="45" cy="30" rx="12" ry="16" fill="rgba(255,200,80,0.22)" />
+                                <path
+                                    d="M45 18 C49 24 51 30 50 36 C48 41 46 43 45 44 C44 43 42 41 40 36 C39 30 41 24 45 18Z"
+                                    fill="rgba(255,220,120,0.85)" />
+                                <path
+                                    d="M45 24 C47 28 48 33 47 37 C46 40 45 42 45 43 C44 42 44 40 43 37 C42 33 43 28 45 24Z"
+                                    fill="rgba(255,255,200,0.9)" />
+                                <line x1="45" y1="44" x2="45" y2="50" stroke="rgba(50,25,10,0.5)" stroke-width="1.5" />
+                                <rect x="22" y="50" width="46" height="88" rx="3" fill="rgba(248,242,234,0.82)" />
+                                <rect x="22" y="50" width="46" height="8" rx="2" fill="rgba(226,212,192,0.9)" />
+                                <rect x="29" y="72" width="32" height="44" rx="1.5" fill="rgba(201,184,154,0.18)" />
+                                <text x="45" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Cedar</text>
+                                <text x="45" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="6"
+                                    font-style="italic" fill="rgba(74,47,26,0.65)">Solstice</text>
+                                <rect x="18" y="138" width="54" height="6" rx="1.5" fill="rgba(139,110,82,0.38)" />
+                            </svg>
+                        </div>
+                        <div class="product-overlay">
+                            <button class="product-quick-add">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-scent">Earthy · Forest · Clean</p>
+                        <h3 class="product-name">Cedar Solstice</h3>
+                        <p class="product-desc">Cedarwood, green juniper & cool bergamot — like deep breath in open air.
+                        </p>
+                        <p class="product-price">€38</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── BRAND STORY ─── -->
+    <section class="story">
+        <div class="story-inner">
+            <div class="story-image-col">
+                <div class="story-image-fill">
+                    <!-- Decorative candle cluster illustration -->
+                    <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.55;"
+                        width="260" height="300" viewBox="0 0 260 300" fill="none">
+                        <!-- Left candle -->
+                        <ellipse cx="65" cy="105" rx="9" ry="11" fill="rgba(255,200,80,0.2)" />
+                        <path
+                            d="M65 93 C68 99 70 104 69 109 C67 113 66 115 65 116 C64 115 63 113 61 109 C60 104 62 99 65 93Z"
+                            fill="rgba(255,220,120,0.7)" />
+                        <line x1="65" y1="116" x2="65" y2="122" stroke="rgba(250,247,242,0.4)" stroke-width="1.2" />
+                        <rect x="46" y="122" width="38" height="75" rx="2" fill="rgba(250,244,232,0.22)" />
+                        <rect x="42" y="197" width="46" height="5" rx="1" fill="rgba(201,184,154,0.3)" />
+                        <!-- Center candle (taller) -->
+                        <ellipse cx="130" cy="72" rx="13" ry="18" fill="rgba(255,200,80,0.25)" />
+                        <path
+                            d="M130 54 C135 62 138 70 136 78 C134 84 132 88 130 90 C128 88 126 84 124 78 C122 70 125 62 130 54Z"
+                            fill="rgba(255,220,120,0.8)" />
+                        <path
+                            d="M130 62 C133 68 134 74 133 80 C132 84 131 87 130 88 C129 87 128 84 127 80 C126 74 127 68 130 62Z"
+                            fill="rgba(255,255,200,0.85)" />
+                        <line x1="130" y1="90" x2="130" y2="98" stroke="rgba(250,247,242,0.45)" stroke-width="1.5" />
+                        <rect x="108" y="98" width="44" height="95" rx="3" fill="rgba(250,244,232,0.25)" />
+                        <rect x="104" y="193" width="52" height="6" rx="1.5" fill="rgba(201,184,154,0.35)" />
+                        <!-- Right candle -->
+                        <ellipse cx="196" cy="115" rx="8" ry="10" fill="rgba(255,200,80,0.18)" />
+                        <path
+                            d="M196 104 C199 109 200 114 199 118 C198 122 197 124 196 125 C195 124 194 122 193 118 C192 114 193 109 196 104Z"
+                            fill="rgba(255,220,120,0.65)" />
+                        <line x1="196" y1="125" x2="196" y2="131" stroke="rgba(250,247,242,0.38)" stroke-width="1.2" />
+                        <rect x="179" y="131" width="34" height="62" rx="2" fill="rgba(250,244,232,0.2)" />
+                        <rect x="175" y="193" width="42" height="5" rx="1" fill="rgba(201,184,154,0.28)" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="story-content-col">
+                <p class="story-label reveal">Our Philosophy</p>
+                <h2 class="story-title reveal reveal-delay-1">
+                    Made for the quiet<br><em>in-between moments.</em>
+                </h2>
+                <div class="story-body reveal reveal-delay-2">
+                    <p>We started Lumo with a simple belief: that the small rituals of everyday life deserve the same
+                        care as the grand ones. A candle lit at dusk. A cup held with both hands. The scent that says
+                        you are finally home.</p>
+                    <p>Every Lumo candle is hand-poured in small batches, using only clean, plant-derived waxes and fine
+                        fragrance oils — never synthetic fillers, never shortcuts. Just slow, intentional craft.</p>
+                </div>
+                <a href="#" class="btn-light reveal reveal-delay-3">Read Our Story</a>
+
+                <div class="story-stat-row reveal reveal-delay-4">
+                    <div>
+                        <p class="story-stat-num">100%</p>
+                        <p class="story-stat-label">Natural wax</p>
+                    </div>
+                    <div>
+                        <p class="story-stat-num">60 h</p>
+                        <p class="story-stat-label">Avg burn time</p>
+                    </div>
+                    <div>
+                        <p class="story-stat-num">2019</p>
+                        <p class="story-stat-label">Founded</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── VALUE PROPS ─── -->
+    <section class="values">
+        <div class="container">
+            <div class="values-header reveal">
+                <p class="section-label" style="justify-content:center;">Why Lumo</p>
+                <h2 class="section-title">Crafted with <em>care,</em><br>from start to finish.</h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-item reveal reveal-delay-1">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M18 4 C20 8 22 12 21 16 C20 19 18 21 18 21 C18 21 16 19 15 16 C14 12 16 8 18 4Z"
+                                fill="none" stroke="#8B6E52" stroke-width="1.2" />
+                            <circle cx="18" cy="21" r="1.5" fill="#8B6E52" />
+                            <path d="M6 30 C6 26 11 24 18 24 C25 24 30 26 30 30" stroke="#C9B89A" stroke-width="1"
+                                stroke-linecap="round" />
+                            <path d="M10 30 L26 30" stroke="#8B6E52" stroke-width="1.2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3 class="value-name">Hand Poured</h3>
+                    <p class="value-desc">Each candle is made by hand in our small studio — never mass-produced, never
+                        rushed.</p>
+                </div>
+
+                <div class="value-item reveal reveal-delay-2">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M8 20 C8 14 12 10 18 9 C24 10 28 14 28 20 C28 26 24 30 18 30 C12 30 8 26 8 20Z"
+                                fill="none" stroke="#8B6E52" stroke-width="1.2" />
+                            <path
+                                d="M13 20 C13 17 15 15 18 15 C21 15 23 17 23 20 C23 23 21 25 18 25 C15 25 13 23 13 20Z"
+                                fill="none" stroke="#C9B89A" stroke-width="1" />
+                            <path d="M18 9 L18 7M26 12 L27.5 10.5M28 20 L30 20M26 28 L27.5 29.5" stroke="#C9B89A"
+                                stroke-width="1" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h3 class="value-name">Clean Ingredients</h3>
+                    <p class="value-desc">Soy-coconut wax, cotton wicks, phthalate-free fragrance. Nothing you wouldn't
+                        want in your home.</p>
+                </div>
+
+                <div class="value-item reveal reveal-delay-3">
+                    <div class="value-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="12" fill="none" stroke="#8B6E52" stroke-width="1.2" />
+                            <path d="M12 18 L16 22 L24 14" stroke="#C9B89A" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M18 6 L18 4M18 32 L18 34M6 18 L4 18M32 18 L30 18" stroke="#C9B89A" stroke-width="1"
+                                stroke-linecap="round" opacity="0.5" />
+                        </svg>
+                    </div>
+                    <h3 class="value-name">Long Lasting</h3>
+                    <p class="value-desc">Up to 65 hours of clean, even burn — so each ritual lasts as long as it
+                        should.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TESTIMONIAL ─── -->
+    <section class="testimonial">
+        <div class="container">
+            <div class="testimonial-stars reveal">
+                ★ ★ ★ ★ ★
+            </div>
+            <blockquote class="testimonial-quote reveal reveal-delay-1">
+                "I didn't know a candle could change the feeling of an entire room. Amber Nights has become part of my
+                evening, every single day."
+            </blockquote>
+            <p class="testimonial-author reveal reveal-delay-2">— Sofia M., verified buyer</p>
+        </div>
+    </section>
+
+    <!-- ─── NEWSLETTER ─── -->
+    <section class="newsletter">
+        <div class="newsletter-inner">
+            <p class="newsletter-eyebrow reveal">The Inner Circle</p>
+            <h2 class="newsletter-title reveal reveal-delay-1">For those who<br>live slowly.</h2>
+            <p class="newsletter-sub reveal reveal-delay-2">New drops, ritual guides, and quiet reflections — delivered
+                to your inbox, never more than twice a month.</p>
+            <div class="newsletter-form reveal reveal-delay-3">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Join</button>
+            </div>
+            <p class="newsletter-note reveal reveal-delay-4">No noise. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <p class="footer-brand-name">Lumo Candles</p>
+                    <p class="footer-tagline">Handmade scented candles for slow living — poured with care, lit with
+                        intention.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">Ig</a>
+                        <a href="#" class="social-link">Pt</a>
+                        <a href="#" class="social-link">Tk</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-col-title">Shop</p>
+                    <ul class="footer-links">
+                        <li><a href="#">All Candles</a></li>
+                        <li><a href="#">Bestsellers</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Gift Sets</a></li>
+                        <li><a href="#">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-col-title">Company</p>
+                    <ul class="footer-links">
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Ingredients</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Wholesale</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-col-title">Help</p>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Candle Care</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copy">© 2025 Lumo Candles. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(el => observer.observe(el));
+
+        // Nav shrink on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.style.padding = window.scrollY > 80
+                ? '1rem 4rem'
+                : '1.6rem 4rem';
+        }, { passive: true });
+    </script>
+</body>
+
+</html>
