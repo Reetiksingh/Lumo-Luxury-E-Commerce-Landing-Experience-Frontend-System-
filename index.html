@@ -18,6 +18,7 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <p class="sr-only" data-announcer aria-live="polite"></p>
 
     <header class="site-header" data-header>
       <div class="shell header-inner">
@@ -38,11 +39,16 @@
           <span class="sr-only">Toggle navigation</span>
         </button>
 
-        <nav class="site-nav" id="site-navigation" data-nav>
-          <a href="#collection">Collection</a>
-          <a href="#story">Our Story</a>
-          <a href="#ingredients">Ingredients</a>
-          <a href="#newsletter">Journal</a>
+        <nav
+          class="site-nav"
+          id="site-navigation"
+          aria-label="Primary"
+          data-nav
+        >
+          <a href="#collection" data-nav-link>Collection</a>
+          <a href="#story" data-nav-link>Our Story</a>
+          <a href="#ingredients" data-nav-link>Ingredients</a>
+          <a href="#newsletter" data-nav-link>Journal</a>
         </nav>
 
         <a class="header-cta" href="#collection">Shop Collection</a>
@@ -50,11 +56,13 @@
     </header>
 
     <main id="main-content">
-      <section class="hero section-anchor" id="top">
-        <div class="hero-media" data-hero-media>
+      <section class="hero section-anchor" id="top" aria-labelledby="hero-title">
+        <div class="hero-media media-frame media-frame--hero is-loading" data-media-frame>
           <img
             src="https://images.unsplash.com/photo-1768471126520-11aa0ab954ac?auto=format&fit=crop&fm=jpg&q=80&w=1800"
             alt="A softly lit candle in a calm interior."
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
         <div class="hero-scrim"></div>
@@ -64,7 +72,7 @@
         <div class="shell hero-layout">
           <div class="hero-copy" data-reveal>
             <p class="eyebrow">Hand-poured candles for slow living</p>
-            <h1 class="hero-title">
+            <h1 class="hero-title" id="hero-title">
               Quiet light for the
               <span>hours that are yours.</span>
             </h1>
@@ -77,159 +85,258 @@
               <a class="button button--primary" href="#collection"
                 >Shop Collection</a
               >
-              <a class="button button--ghost" href="#story">Read the Story</a>
+              <a class="button button--ghost" href="#story"
+                >Discover the Ritual</a
+              >
             </div>
+
+            <ul class="hero-trust" aria-label="Lumo trust signals">
+              <li>Clean ingredients</li>
+              <li>65-hour burn</li>
+              <li>Complimentary delivery on two or more candles</li>
+            </ul>
           </div>
 
-          <div class="hero-highlights" data-reveal>
-            <article class="highlight-card">
-              <p class="highlight-card__label">01</p>
-              <p class="highlight-card__title">Small-batch pour</p>
-              <p class="highlight-card__body">
-                Made slowly in studio runs, never rushed and never overproduced.
-              </p>
-            </article>
-            <article class="highlight-card">
-              <p class="highlight-card__label">02</p>
-              <p class="highlight-card__title">Clean fragrance</p>
-              <p class="highlight-card__body">
-                Soy-coconut wax, cotton wicks, and a warm scent throw that stays
-                refined.
-              </p>
-            </article>
-            <article class="highlight-card">
-              <p class="highlight-card__label">03</p>
-              <p class="highlight-card__title">Lingering burn</p>
-              <p class="highlight-card__body">
-                Up to 65 hours of glow for rituals that settle in gently.
-              </p>
-            </article>
-          </div>
+          <aside class="hero-feature" data-reveal aria-labelledby="signature-title">
+            <p class="hero-feature__eyebrow">Signature Scent</p>
+            <h2 class="hero-feature__title" id="signature-title">
+              Amber Nights
+            </h2>
+            <p class="hero-feature__copy">
+              Dark amber, cedarwood, and vanilla designed to quiet the room
+              rather than fill it.
+            </p>
+
+            <dl class="hero-feature__facts">
+              <div>
+                <dt>Profile</dt>
+                <dd>Warm woods</dd>
+              </div>
+              <div>
+                <dt>Burn</dt>
+                <dd>65 hours</dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>Hand-poured glass</dd>
+              </div>
+            </dl>
+
+            <a class="text-link text-link--light" href="#collection"
+              >Explore best sellers</a
+            >
+          </aside>
         </div>
       </section>
 
-      <section class="editorial-break">
-        <div class="shell editorial-break__inner" data-reveal>
-          <p class="section-kicker">A slower kind of luxury</p>
-          <h2 class="editorial-break__title">
-            Made to soften mornings, deepen evenings, and leave the room feeling
-            warmer long after the match is struck.
-          </h2>
+      <section class="transition section" aria-labelledby="transition-title">
+        <div class="shell transition-layout">
+          <div class="transition-copy" data-reveal>
+            <p class="section-kicker">The Ritual</p>
+            <h2 class="section-title" id="transition-title">
+              Fragrance that settles the room before it announces itself.
+            </h2>
+          </div>
+
+          <aside class="transition-panel" data-reveal>
+            <p class="transition-panel__copy">
+              Designed for bath steam, evening reading, dinner light, and the
+              first slow minutes after a long day.
+            </p>
+            <ul class="transition-panel__meta" aria-label="Product assurances">
+              <li>Small batch</li>
+              <li>Phthalate-free fragrance</li>
+              <li>Soft scent throw</li>
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section class="products section section-anchor" id="collection">
+      <section
+        class="products section section-anchor"
+        id="collection"
+        aria-labelledby="collection-title"
+      >
         <div class="shell">
           <div class="section-heading" data-reveal>
             <div>
-              <p class="section-kicker">Featured Collection</p>
-              <h2 class="section-title">
-                Scent stories for the home, <span>the bath, the bedside.</span>
+              <p class="section-kicker">Bestselling Collection</p>
+              <h2 class="section-title" id="collection-title">
+                Four scents with a calm point of view.
               </h2>
             </div>
-            <p class="section-intro">
-              A quiet edit of warm woods, soft vanilla, cashmere musk, and clean
-              linen notes designed to layer into everyday ritual.
-            </p>
+
+            <div class="section-heading__aside">
+              <p class="section-intro">
+                Built for evening wind-downs, quiet hosting, and rooms that
+                should feel composed rather than perfumed.
+              </p>
+              <a class="text-link" href="#newsletter"
+                >Get first access to new pours</a
+              >
+            </div>
           </div>
 
           <div class="product-grid">
-            <article class="product-card" data-reveal>
-              <div class="product-scene product-scene--amber">
-                <span class="product-scene__aura" aria-hidden="true"></span>
-                <span class="product-scene__flame" aria-hidden="true"></span>
-                <span class="product-scene__wick" aria-hidden="true"></span>
-                <span class="product-scene__jar" aria-hidden="true"></span>
-                <span class="product-scene__label" aria-hidden="true"
-                  >Amber Nights</span
-                >
-                <span class="product-scene__shadow" aria-hidden="true"></span>
+            <article
+              class="product-card"
+              data-product-card
+              data-reveal
+              aria-labelledby="product-amber-title"
+            >
+              <div class="product-scene product-scene--amber" aria-hidden="true">
+                <span class="product-badge">Best seller</span>
+                <span class="product-scene__aura"></span>
+                <span class="product-scene__flame"></span>
+                <span class="product-scene__wick"></span>
+                <span class="product-scene__jar"></span>
+                <span class="product-scene__label">Amber Nights</span>
+                <span class="product-scene__shadow"></span>
               </div>
+
               <div class="product-meta">
                 <p class="product-meta__family">Warm · Woody · Resinous</p>
-                <h3>Amber Nights</h3>
+                <div class="product-meta__heading">
+                  <h3 id="product-amber-title">Amber Nights</h3>
+                  <span class="product-meta__price">$38</span>
+                </div>
                 <p class="product-meta__copy">
                   Dark amber, cedarwood, and a trace of vanilla for evenings
                   that settle in slowly.
                 </p>
                 <div class="product-meta__footer">
-                  <span class="product-meta__price">$38</span>
-                  <a href="#newsletter">Add to Ritual</a>
+                  <span class="product-meta__detail">8 oz vessel · 65h burn</span>
+                  <button
+                    class="product-save"
+                    type="button"
+                    aria-pressed="false"
+                    data-save-scent
+                    data-product-name="Amber Nights"
+                  >
+                    Save scent
+                  </button>
                 </div>
               </div>
             </article>
 
-            <article class="product-card" data-reveal>
-              <div class="product-scene product-scene--vanilla">
-                <span class="product-scene__aura" aria-hidden="true"></span>
-                <span class="product-scene__flame" aria-hidden="true"></span>
-                <span class="product-scene__wick" aria-hidden="true"></span>
-                <span class="product-scene__jar" aria-hidden="true"></span>
-                <span class="product-scene__label" aria-hidden="true"
-                  >Vanilla Calm</span
-                >
-                <span class="product-scene__shadow" aria-hidden="true"></span>
+            <article
+              class="product-card"
+              data-product-card
+              data-reveal
+              aria-labelledby="product-vanilla-title"
+            >
+              <div class="product-scene product-scene--vanilla" aria-hidden="true">
+                <span class="product-scene__aura"></span>
+                <span class="product-scene__flame"></span>
+                <span class="product-scene__wick"></span>
+                <span class="product-scene__jar"></span>
+                <span class="product-scene__label">Vanilla Calm</span>
+                <span class="product-scene__shadow"></span>
               </div>
+
               <div class="product-meta">
                 <p class="product-meta__family">Sweet · Creamy · Grounding</p>
-                <h3>Vanilla Calm</h3>
+                <div class="product-meta__heading">
+                  <h3 id="product-vanilla-title">Vanilla Calm</h3>
+                  <span class="product-meta__price">$36</span>
+                </div>
                 <p class="product-meta__copy">
                   Madagascar vanilla, tonka bean, and soft musk for the warmest
                   rooms in the house.
                 </p>
                 <div class="product-meta__footer">
-                  <span class="product-meta__price">$36</span>
-                  <a href="#newsletter">Add to Ritual</a>
+                  <span class="product-meta__detail">8 oz vessel · soft throw</span>
+                  <button
+                    class="product-save"
+                    type="button"
+                    aria-pressed="false"
+                    data-save-scent
+                    data-product-name="Vanilla Calm"
+                  >
+                    Save scent
+                  </button>
                 </div>
               </div>
             </article>
 
-            <article class="product-card" data-reveal>
-              <div class="product-scene product-scene--linen">
-                <span class="product-scene__aura" aria-hidden="true"></span>
-                <span class="product-scene__flame" aria-hidden="true"></span>
-                <span class="product-scene__wick" aria-hidden="true"></span>
-                <span class="product-scene__jar" aria-hidden="true"></span>
-                <span class="product-scene__label" aria-hidden="true"
-                  >Linen Veil</span
-                >
-                <span class="product-scene__shadow" aria-hidden="true"></span>
+            <article
+              class="product-card"
+              data-product-card
+              data-reveal
+              aria-labelledby="product-linen-title"
+            >
+              <div class="product-scene product-scene--linen" aria-hidden="true">
+                <span class="product-badge product-badge--muted">Fresh edit</span>
+                <span class="product-scene__aura"></span>
+                <span class="product-scene__flame"></span>
+                <span class="product-scene__wick"></span>
+                <span class="product-scene__jar"></span>
+                <span class="product-scene__label">Linen Veil</span>
+                <span class="product-scene__shadow"></span>
               </div>
+
               <div class="product-meta">
                 <p class="product-meta__family">Airy · Clean · Mineral</p>
-                <h3>Linen Veil</h3>
+                <div class="product-meta__heading">
+                  <h3 id="product-linen-title">Linen Veil</h3>
+                  <span class="product-meta__price">$39</span>
+                </div>
                 <p class="product-meta__copy">
                   Fresh linen, neroli, and rice flower for that open-window,
                   just-made-bed stillness.
                 </p>
                 <div class="product-meta__footer">
-                  <span class="product-meta__price">$39</span>
-                  <a href="#newsletter">Add to Ritual</a>
+                  <span class="product-meta__detail">8 oz vessel · clean finish</span>
+                  <button
+                    class="product-save"
+                    type="button"
+                    aria-pressed="false"
+                    data-save-scent
+                    data-product-name="Linen Veil"
+                  >
+                    Save scent
+                  </button>
                 </div>
               </div>
             </article>
 
-            <article class="product-card" data-reveal>
-              <div class="product-scene product-scene--cashmere">
-                <span class="product-scene__aura" aria-hidden="true"></span>
-                <span class="product-scene__flame" aria-hidden="true"></span>
-                <span class="product-scene__wick" aria-hidden="true"></span>
-                <span class="product-scene__jar" aria-hidden="true"></span>
-                <span class="product-scene__label" aria-hidden="true"
-                  >Cashmere Dusk</span
-                >
-                <span class="product-scene__shadow" aria-hidden="true"></span>
+            <article
+              class="product-card"
+              data-product-card
+              data-reveal
+              aria-labelledby="product-cashmere-title"
+            >
+              <div class="product-scene product-scene--cashmere" aria-hidden="true">
+                <span class="product-badge">New pour</span>
+                <span class="product-scene__aura"></span>
+                <span class="product-scene__flame"></span>
+                <span class="product-scene__wick"></span>
+                <span class="product-scene__jar"></span>
+                <span class="product-scene__label">Cashmere Dusk</span>
+                <span class="product-scene__shadow"></span>
               </div>
+
               <div class="product-meta">
                 <p class="product-meta__family">Powdery · Soft · Skin-close</p>
-                <h3>Cashmere Dusk</h3>
+                <div class="product-meta__heading">
+                  <h3 id="product-cashmere-title">Cashmere Dusk</h3>
+                  <span class="product-meta__price">$40</span>
+                </div>
                 <p class="product-meta__copy">
                   Orris, sandalwood, and white musk with the softness of the
                   hour before sleep.
                 </p>
                 <div class="product-meta__footer">
-                  <span class="product-meta__price">$40</span>
-                  <a href="#newsletter">Add to Ritual</a>
+                  <span class="product-meta__detail">8 oz vessel · evening scent</span>
+                  <button
+                    class="product-save"
+                    type="button"
+                    aria-pressed="false"
+                    data-save-scent
+                    data-product-name="Cashmere Dusk"
+                  >
+                    Save scent
+                  </button>
                 </div>
               </div>
             </article>
@@ -237,18 +344,23 @@
         </div>
       </section>
 
-      <section class="story section section-anchor" id="story">
-        <div class="story-media" data-reveal>
+      <section
+        class="story section section-anchor"
+        id="story"
+        aria-labelledby="story-title"
+      >
+        <div class="story-media media-frame is-loading" data-media-frame data-reveal>
           <img
             src="https://images.unsplash.com/photo-1765448651427-d346c8897ff6?auto=format&fit=crop&fm=jpg&q=80&w=1600"
             alt="A softly lit room with candlelight and warm decor."
             loading="lazy"
+            decoding="async"
           />
         </div>
 
         <div class="story-panel" data-reveal>
           <p class="section-kicker">Our Story</p>
-          <h2 class="section-title">
+          <h2 class="section-title" id="story-title">
             Born from the softness between day and night.
           </h2>
           <div class="story-copy">
@@ -261,6 +373,13 @@
               Every fragrance is built to feel intimate rather than loud, and
               every vessel is poured in small batches so the experience stays
               thoughtful from first light to final burn.
+            </p>
+          </div>
+
+          <div class="story-note">
+            <p>
+              The goal was never volume. It was atmosphere, restraint, and a
+              home that feels softened the moment the wick is lit.
             </p>
           </div>
 
@@ -281,12 +400,16 @@
         </div>
       </section>
 
-      <section class="values section section-anchor" id="ingredients">
+      <section
+        class="values section section-anchor"
+        id="ingredients"
+        aria-labelledby="ingredients-title"
+      >
         <div class="shell">
           <div class="section-heading section-heading--center" data-reveal>
             <div>
               <p class="section-kicker">Why Lumo</p>
-              <h2 class="section-title">
+              <h2 class="section-title" id="ingredients-title">
                 Cleanly made, beautifully restrained, designed to linger.
               </h2>
             </div>
@@ -321,35 +444,61 @@
         </div>
       </section>
 
-      <section class="newsletter section section-anchor" id="newsletter">
+      <section
+        class="newsletter section section-anchor"
+        id="newsletter"
+        aria-labelledby="newsletter-title"
+      >
         <div class="shell">
           <div class="newsletter-card" data-reveal>
             <div class="newsletter-copy">
               <p class="section-kicker">A Quiet Note</p>
-              <h2 class="section-title">For those who live slowly.</h2>
+              <h2 class="section-title" id="newsletter-title">
+                Stay close to new pours and limited restocks.
+              </h2>
               <p class="newsletter-copy__body">
-                New pours, seasonal edits, and calm interior rituals. Never
-                noisy, never more than twice a month.
+                Seasonal drops, quiet rituals, and studio notes. Never noisy and
+                usually no more than twice a month.
               </p>
+              <ul class="newsletter-assurances" aria-label="Newsletter assurances">
+                <li>Early access</li>
+                <li>No noise</li>
+                <li>Unsubscribe anytime</li>
+              </ul>
             </div>
 
-            <form class="newsletter-form" data-newsletter-form>
-              <label class="sr-only" for="email">Email address</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="Email address"
-                autocomplete="email"
-                required
-              />
-              <button class="button button--primary" type="submit">Join</button>
+            <form class="newsletter-form" data-newsletter-form novalidate>
+              <div class="newsletter-field">
+                <label class="sr-only" for="email">Email address</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Email address"
+                  autocomplete="email"
+                  inputmode="email"
+                  aria-describedby="newsletter-help newsletter-feedback"
+                  required
+                />
+              </div>
+              <button
+                class="button button--primary"
+                type="submit"
+                data-submit-label
+              >
+                Join the List
+              </button>
+              <p class="newsletter-helper" id="newsletter-help">
+                First access to seasonal pours and limited editions.
+              </p>
+              <p
+                class="newsletter-feedback"
+                id="newsletter-feedback"
+                data-newsletter-feedback
+                role="status"
+                aria-live="polite"
+              ></p>
             </form>
-            <p
-              class="newsletter-feedback"
-              data-newsletter-feedback
-              aria-live="polite"
-            ></p>
           </div>
         </div>
       </section>
@@ -365,7 +514,7 @@
           </p>
         </div>
 
-        <div class="footer-links">
+        <nav class="footer-links" aria-label="Footer">
           <div>
             <h3>Shop</h3>
             <a href="#collection">All Candles</a>
@@ -384,7 +533,7 @@
             <a href="#" aria-label="Pinterest">Pinterest</a>
             <a href="#" aria-label="TikTok">TikTok</a>
           </div>
-        </div>
+        </nav>
       </div>
 
       <div class="shell footer-bottom">
